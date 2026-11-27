@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кто ты из КРД?</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/krd.css">
+</head>
+<body>
+
+    <main class="krd-page">
+        <div class="krd-container">
+
+            <a href="index.html" class="back-link">← На главную</a>
+
+            <div class="krd-intro" id="intro">
+                <span class="eyebrow">ВЫМЫШЛЕННЫЕ МИРЫ</span>
+                <h1>Кто ты из КРД?</h1>
+                <p>
+                    Среди охотников на демонов и могущественных демонов
+                    есть персонаж, чьи характер, мышление и внутренний
+                    мир удивительно похожи на твои.
+                    Пройди 20 вопросов и узнай, кто это.
+                </p>
+                <button class="main-button" id="start-test">
+                    Начать тест →
+                </button>
+            </div>
+
+            <div class="krd-quiz" id="quiz" hidden>
+                <div class="quiz-progress">
+                    <span id="question-counter">Вопрос 1 из 20</span>
+                    <div class="quiz-progress-track">
+                        <div id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <h2 id="question-text"></h2>
+                <div class="answer-options" id="answer-options"></div>
+            </div>
+
+            <div class="krd-result" id="result" hidden>
+                <span class="eyebrow">ТВОЙ ПЕРСОНАЖ</span>
+                <h1 id="result-title"></h1>
+                <p id="result-intro"></p>
+                <div id="result-details"></div>
+                <button class="main-button" onclick="location.reload()">
+                    Пройти заново
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/krd.js"></script>
+</body>
+</html>

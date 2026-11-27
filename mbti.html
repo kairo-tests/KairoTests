@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI-тест | KairoTests</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mbti.css">
+</head>
+<body>
+
+    <main class="quiz-page">
+
+        <section id="quizIntro" class="quiz-intro">
+            <h1>Узнай свой тип личности</h1>
+            <p>40 вопросов, которые помогут исследовать твои предпочтения и особенности мышления.</p>
+            <button id="startQuiz">Начать тест</button>
+        </section>
+
+        <section id="quizContainer" class="quiz-container hidden">
+            <div class="progress-info">
+                <span id="questionNumber">Вопрос 1 из 40</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="question-card">
+                <h2 id="questionText"></h2>
+                <div id="answerOptions"></div>
+            </div>
+
+            <button id="nextQuestion" disabled>Далее</button>
+        </section>
+
+        <section id="resultContainer" class="result-container hidden">
+            <h1>Твой результат</h1>
+            <h2 id="resultType"></h2>
+            <h3 id="resultName"></h3>
+            <p id="resultDescription"></p>
+            <div id="resultDetails"></div>
+            <button id="restartQuiz">Пройти заново</button>
+        </section>
+
+    </main>
+
+    <script src="js/mbti.js"></script>
+</body>
+</html>

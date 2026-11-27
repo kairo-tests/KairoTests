@@ -1,0 +1,150 @@
+.krd-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.krd-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.krd-intro,
+.krd-quiz,
+.krd-result {
+    margin-top: 45px;
+    padding: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.krd-intro h1,
+.krd-result h1 {
+    margin: 18px 0;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.15;
+}
+
+.krd-intro p,
+.krd-result p {
+    color: #b9b6c5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.krd-quiz h2 {
+    margin: 35px 0 28px;
+    font-size: clamp(21px, 4vw, 28px);
+    line-height: 1.5;
+}
+
+.krd-page [hidden] {
+    display: none !important;
+}
+
+.quiz-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #b9b6c5;
+    font-size: 14px;
+}
+
+.quiz-progress-track {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#progress-fill {
+    width: 5%;
+    height: 100%;
+    border-radius: 10px;
+    background: #a78bfa;
+    transition: width 0.3s ease;
+}
+
+.answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.answer-option {
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #f1eff7;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.answer-option:hover {
+    border-color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    transform: translateY(-2px);
+}
+
+.answer-option:active {
+    transform: scale(0.99);
+}
+
+.krd-result {
+    animation: krdAppear 0.5s ease;
+}
+
+.krd-result h2 {
+    margin-top: 30px;
+    font-size: 21px;
+}
+
+.krd-result h3 {
+    margin: 28px 0 10px;
+    color: #c4b5fd;
+    font-size: 18px;
+}
+
+.krd-result p {
+    margin-bottom: 18px;
+}
+
+.krd-result .main-button {
+    margin-top: 25px;
+}
+
+@keyframes krdAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .krd-page {
+        padding: 35px 15px;
+    }
+
+    .krd-intro,
+    .krd-quiz,
+    .krd-result {
+        margin-top: 30px;
+        padding: 25px 20px;
+    }
+
+    .answer-option {
+        padding: 16px;
+    }
+}
