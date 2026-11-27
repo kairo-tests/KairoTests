@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="description" content="Пройди тест «Твоя эстетика» и узнай, какой визуальный стиль отражает твою личность. 10 эстетик и 20 атмосферных вопросов.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твоя эстетика — узнай свой стиль | KairoTests</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aesthetic.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+    <main class="aesthetic-page">
+        <div class="aesthetic-content">
+
+            <section id="aestheticIntro" class="aesthetic-intro">
+                <div class="aesthetic-label">KAIROTESTS · ВИЗУАЛЬНЫЙ МИР</div>
+
+                <h1>Твоя <span>эстетика</span></h1>
+
+                <p>
+                    Представь мир, который отражает твоё настроение,
+                    характер и внутреннее ощущение красоты.
+                    Ответь на 20 вопросов и узнай, какая эстетика
+                    подходит тебе больше всего.
+                </p>
+
+                <div class="aesthetic-info">
+                    <span>10 эстетик</span>
+                    <span>20 вопросов</span>
+                    <span>4 варианта ответа</span>
+                </div>
+
+                <button id="aestheticStart" class="aesthetic-button">
+                    Начать тест
+                </button>
+            </section>
+
+            <section id="aestheticQuiz" class="aesthetic-quiz hidden">
+
+                <div class="aesthetic-progress-info">
+                    <span id="aestheticQuestionNumber">Вопрос 1 из 20</span>
+                    <span id="aestheticPercent">0%</span>
+                </div>
+
+                <div class="aesthetic-progress">
+                    <div id="aestheticProgressFill" class="aesthetic-progress-fill"></div>
+                </div>
+
+                <h2 id="aestheticQuestion" class="aesthetic-question"></h2>
+
+                <div id="aestheticAnswers" class="aesthetic-answers"></div>
+
+                <button id="aestheticNext" class="aesthetic-button aesthetic-next" disabled>
+                    Далее
+                </button>
+
+            </section>
+
+            <section id="aestheticResult" class="aesthetic-result hidden">
+
+                <div class="aesthetic-label">ТВОЙ РЕЗУЛЬТАТ</div>
+
+                <img id="aestheticResultImage" class="aesthetic-result-image" src="" alt="Твоя эстетика">
+
+                <h1 id="aestheticResultName"></h1>
+
+                <h2 id="aestheticResultSubtitle"></h2>
+
+                <div id="aestheticResultDescription" class="aesthetic-result-description"></div>
+
+                <div id="aestheticResultDetails" class="aesthetic-result-details"></div>
+
+                <div id="aestheticSecondary" class="aesthetic-secondary"></div>
+
+                <button id="aestheticRestart" class="aesthetic-button">
+                    Пройти заново
+                </button>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="js/aesthetic.js"></script>
+
+</body>
+</html>
