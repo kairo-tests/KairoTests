@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://kairo-tests.github.io/KairoTests/sitemap.xml
+Sitemap: https://kairotests.ru/sitemap.xml
