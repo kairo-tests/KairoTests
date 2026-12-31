@@ -367,3 +367,38 @@
     background: #c3a5ff;
     transition: width 0.5s ease;
 }
+
+
+/* Навигация между вопросами */
+.question-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#backQuestion {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid #a77bff;
+    border-radius: 12px;
+    background: rgba(167, 123, 255, 0.16);
+    color: #c3a5ff;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#backQuestion:hover {
+    background: linear-gradient(135deg, #a77bff, #8052d6);
+    color: #ffffff;
+    transform: translateX(-3px);
+}
+
+#nextQuestion {
+    flex: 1;
+    margin-top: 0;
+}

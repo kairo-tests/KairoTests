@@ -431,6 +431,7 @@ const result = document.getElementById("resultContainer");
 const questionText = document.getElementById("questionText");
 const answerOptions = document.getElementById("answerOptions");
 const nextButton = document.getElementById("nextQuestion");
+const backButton = document.getElementById("backQuestion");
 
 document.getElementById("startQuiz").addEventListener("click", () => {
     intro.classList.add("hidden");
@@ -440,6 +441,7 @@ document.getElementById("startQuiz").addEventListener("click", () => {
 
 function showQuestion() {
     const q = questions[currentQuestion];
+    backButton.classList.toggle("hidden", currentQuestion === 0);
 
     document.getElementById("questionNumber").textContent =
         `Вопрос ${currentQuestion + 1} из ${questions.length}`;
@@ -485,6 +487,13 @@ function showQuestion() {
     nextButton.textContent =
         currentQuestion === questions.length - 1 ? "Узнать результат" : "Далее";
 }
+
+backButton.addEventListener("click", () => {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+});
 
 nextButton.addEventListener("click", () => {
     if (!answers[currentQuestion]) return;
