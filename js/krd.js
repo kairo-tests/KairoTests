@@ -276,6 +276,7 @@ const questionText = document.getElementById("question-text");
 const answerOptions = document.getElementById("answer-options");
 const questionCounter = document.getElementById("question-counter");
 const progressFill = document.getElementById("progress-fill");
+const backButton = document.getElementById("krd-back");
 
 let currentQuestion = 0;
 let answers = [];
@@ -300,6 +301,8 @@ function showQuestion() {
     progressFill.style.width =
         `${((currentQuestion + 1) / questions.length) * 100}%`;
 
+    backButton.classList.toggle("hidden", currentQuestion === 0);
+
     questionText.textContent = current.question;
     answerOptions.innerHTML = "";
 
@@ -310,8 +313,12 @@ function showQuestion() {
         button.type = "button";
         button.textContent = answer.text;
 
+        if (answers[currentQuestion] === answer.character) {
+            button.classList.add("selected");
+        }
+
         button.addEventListener("click", () => {
-            answers.push(answer.character);
+            answers[currentQuestion] = answer.character;
             currentQuestion++;
 
             if (currentQuestion < questions.length) {
@@ -382,3 +389,10 @@ function showResult() {
 
     progressFill.style.width = "100%";
 }
+
+backButton.addEventListener("click", () => {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+});
