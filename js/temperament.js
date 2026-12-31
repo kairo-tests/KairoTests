@@ -344,6 +344,9 @@ const resultIntro = document.getElementById("result-intro");
 const resultDetails = document.getElementById("result-details");
 
 let currentQuestion = 0;
+let answerHistory = [];
+
+const backButton = document.getElementById("backQuestion");
 
 const scores = {
     sanguine: 0,
@@ -358,6 +361,18 @@ startButton.addEventListener("click", () => {
     showQuestion();
 });
 
+function calculateScores() {
+    Object.keys(scores).forEach(type => {
+        scores[type] = 0;
+    });
+
+    answerHistory.forEach(type => {
+        if (type) {
+            scores[type]++;
+        }
+    });
+}
+
 function showQuestion() {
     const question = questions[currentQuestion];
 
@@ -369,6 +384,8 @@ function showQuestion() {
     progressFill.style.width =
         `${(currentQuestion / questions.length) * 100}%`;
 
+    backButton.classList.toggle("hidden", currentQuestion === 0);
+
     answerOptions.innerHTML = "";
 
     question.answers.forEach(answer => {
@@ -378,7 +395,11 @@ function showQuestion() {
         button.textContent = answer.text;
 
         button.addEventListener("click", () => {
-            scores[answer.type]++;
+            answerHistory = answerHistory.slice(0, currentQuestion);
+            answerHistory[currentQuestion] = answer.type;
+
+            calculateScores();
+
             currentQuestion++;
 
             if (currentQuestion < questions.length) {
@@ -391,6 +412,13 @@ function showQuestion() {
         answerOptions.appendChild(button);
     });
 }
+
+backButton.addEventListener("click", () => {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+});
 
 function showResult() {
     quiz.hidden = true;
