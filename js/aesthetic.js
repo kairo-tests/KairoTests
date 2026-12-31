@@ -278,6 +278,7 @@ const aestheticKeys = Object.keys(aestheticResults);
 
 let currentAestheticQuestion = 0;
 let selectedAesthetic = null;
+let aestheticAnswerHistory = [];
 let aestheticScores = {};
 let aestheticMaxScores = {};
 
@@ -287,6 +288,7 @@ const aestheticResult = document.getElementById("aestheticResult");
 
 const aestheticStart = document.getElementById("aestheticStart");
 const aestheticNext = document.getElementById("aestheticNext");
+const aestheticBack = document.getElementById("aestheticBack");
 const aestheticRestart = document.getElementById("aestheticRestart");
 
 const aestheticQuestionText = document.getElementById("aestheticQuestion");
@@ -310,6 +312,8 @@ function resetAestheticScores() {
 
 function startAestheticQuiz() {
     currentAestheticQuestion = 0;
+    aestheticAnswerHistory = [];
+
     selectedAesthetic = null;
 
     resetAestheticScores();
@@ -324,30 +328,30 @@ function startAestheticQuiz() {
 function showAestheticQuestion() {
     const question = aestheticQuestions[currentAestheticQuestion];
 
-    selectedAesthetic = null;
+    selectedAesthetic = aestheticAnswerHistory[currentAestheticQuestion] || null;
+    aestheticBack.classList.toggle("hidden", currentAestheticQuestion === 0);
 
     aestheticQuestionText.textContent = question.question;
     aestheticAnswers.innerHTML = "";
-    aestheticNext.disabled = true;
+    aestheticNext.disabled = !selectedAesthetic;
 
     const number = currentAestheticQuestion + 1;
-    const percent = Math.round(number / aestheticQuestions.length * 100);
-
     document.getElementById("aestheticQuestionNumber").textContent =
         `Вопрос ${number} из ${aestheticQuestions.length}`;
-
     document.getElementById("aestheticPercent").textContent =
         `${Math.round(currentAestheticQuestion / aestheticQuestions.length * 100)}%`;
-
     document.getElementById("aestheticProgressFill").style.width =
         `${currentAestheticQuestion / aestheticQuestions.length * 100}%`;
 
     question.answers.forEach((answer, index) => {
         const button = document.createElement("button");
-
         button.className = "aesthetic-answer";
         button.type = "button";
         button.textContent = `${String.fromCharCode(65 + index)}. ${answer[0]}`;
+
+        if (aestheticAnswerHistory[currentAestheticQuestion] === answer[1]) {
+            button.classList.add("selected");
+        }
 
         button.addEventListener("click", () => {
             document.querySelectorAll(".aesthetic-answer").forEach(option => {
@@ -356,6 +360,7 @@ function showAestheticQuestion() {
 
             button.classList.add("selected");
             selectedAesthetic = answer[1];
+            aestheticAnswerHistory[currentAestheticQuestion] = answer[1];
             aestheticNext.disabled = false;
         });
 
@@ -371,8 +376,6 @@ function showAestheticQuestion() {
 function nextAestheticQuestion() {
     if (!selectedAesthetic) return;
 
-    aestheticScores[selectedAesthetic]++;
-
     currentAestheticQuestion++;
 
     if (currentAestheticQuestion < aestheticQuestions.length) {
@@ -383,6 +386,18 @@ function nextAestheticQuestion() {
 }
 
 function showAestheticResult() {
+    aestheticKeys.forEach(key => {
+        aestheticScores[key] = 0;
+    });
+
+    aestheticAnswerHistory.forEach(key => {
+        if (key && aestheticScores[key] !== undefined) {
+            aestheticScores[key]++;
+        }
+    });
+
+
+
     aestheticQuiz.classList.add("hidden");
     aestheticResult.classList.remove("hidden");
 
@@ -448,6 +463,7 @@ function restartAestheticQuiz() {
     aestheticIntro.classList.remove("hidden");
 
     currentAestheticQuestion = 0;
+    aestheticAnswerHistory = [];
     selectedAesthetic = null;
 
     resetAestheticScores();
@@ -457,6 +473,13 @@ function restartAestheticQuiz() {
 
 aestheticStart.addEventListener("click", startAestheticQuiz);
 aestheticNext.addEventListener("click", nextAestheticQuestion);
+aestheticBack.addEventListener("click", () => {
+    if (currentAestheticQuestion > 0) {
+        currentAestheticQuestion--;
+        showAestheticQuestion();
+    }
+});
+
 aestheticRestart.addEventListener("click", restartAestheticQuiz);
 
 resetAestheticScores();

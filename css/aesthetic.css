@@ -183,9 +183,26 @@
     box-shadow: 0 0 20px rgba(167, 123, 255, 0.08);
 }
 
-.aesthetic-next {
-    width: 100%;
+.aesthetic-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-top: 24px;
+}
+
+.aesthetic-back {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 12px;
+    font-size: 26px;
+}
+
+.aesthetic-next {
+    flex: 1;
+    width: auto;
+    margin-top: 0;
 }
 
 .aesthetic-result {
